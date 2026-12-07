@@ -99,6 +99,12 @@
           <span v-if="sysConfig.show_tf && server.traffic_limit" class="stat-limit">/ 📦 {{ formatBytes(server.traffic_limit * 1024 * 1024 * 1024) }}</span>
         </div>
       </div>
+      <div class="stat-row" :title="trans.uptime">
+        <span class="stat-key">⏱</span>
+        <div class="stat-content">
+          <span>{{ uptimeText }}</span>
+        </div>
+      </div>
     </div>
     <div class="server-space"></div>
     <ServerLatencyPanel
@@ -160,6 +166,7 @@ const {
   priceText,
   expireDateTitle,
   loadAvg,
+  uptimeText,
   isExpired,
   expireText,
   isPingValid,
