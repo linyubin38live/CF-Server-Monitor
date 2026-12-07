@@ -122,9 +122,9 @@
       <div class="stat-item">
         <div class="stat-label">{{ trans.servers }}</div>
         <div class="stat-main-value stat-main-value-sm stat-sub-info">
-          <span class="stat-online-color">{{ trans.online }}:{{ stats.online }}</span>
+          <button type="button" class="stat-filter-btn stat-online-color" :class="{ active: statusFilter === 'online' }" @click="toggleStatusFilter('online')">{{ trans.online }}:{{ stats.online }}</button>
           <span class="stat-sep">|</span>
-          <span class="stat-offline-color">{{ trans.offline }}:{{ stats.offline }}</span>
+          <button type="button" class="stat-filter-btn stat-offline-color" :class="{ active: statusFilter === 'offline' }" @click="toggleStatusFilter('offline')">{{ trans.offline }}:{{ stats.offline }}</button>
         </div>
       </div>
       <div class="stat-item">
@@ -429,6 +429,7 @@ const sysConfig = ref({
 const regionStats = ref({})
 const currentView = ref('bar')
 const currentFilter = ref('all')
+const statusFilter = ref('all')
 const filterWrap = ref(null)
 const filterMeasure = ref(null)
 const filterMoreMeasure = ref(null)
@@ -643,9 +644,12 @@ watch(
 watch(filterMoreLabel, scheduleFilterMeasurement, { flush: 'post' })
 
 const filteredServers = computed(() => {
-  if (currentFilter.value === 'all') return servers.value
-  if (currentFilter.value === 'unknown') return servers.value.filter(s => !s.region)
-  return servers.value.filter(s => (s.region || 'xx').toLowerCase() === currentFilter.value)
+  let list = servers.value
+  if (statusFilter.value === 'online') list = list.filter(s => isServerOnline(s, now.value))
+  else if (statusFilter.value === 'offline') list = list.filter(s => !isServerOnline(s, now.value))
+  if (currentFilter.value === 'all') return list
+  if (currentFilter.value === 'unknown') return list.filter(s => !s.region)
+  return list.filter(s => (s.region || 'xx').toLowerCase() === currentFilter.value)
 })
 
 const groupedServers = computed(() => {
@@ -681,6 +685,10 @@ const setFilter = (code) => {
   const nextFilter = code.toLowerCase()
   currentFilter.value = currentFilter.value === nextFilter ? 'all' : nextFilter
   filterMoreOpen.value = false
+}
+
+const toggleStatusFilter = (status) => {
+  statusFilter.value = statusFilter.value === status ? 'all' : status
 }
 
 const getStatusColor = (server) => {
