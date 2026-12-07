@@ -102,6 +102,12 @@
           <span>↑ {{ totalTx }}</span>
         </span>
       </div>
+      <div class="server-card-network-row">
+        <span class="server-card-network-label">⏱ {{ trans.uptime }}</span>
+        <span class="server-card-network-values">
+          <span>{{ uptimeText }}</span>
+        </span>
+      </div>
       <div v-if="sysConfig.show_tf" class="server-card-limit-section">
         <div class="server-card-limit-header">
           <span>{{ trans.monthlyTraffic }}</span>
@@ -173,6 +179,7 @@ const {
   priceText,
   expireDateTitle,
   loadAvg,
+  uptimeText,
   ramUsageText,
   diskUsageText,
   getUsageColor,
