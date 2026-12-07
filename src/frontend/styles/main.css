@@ -4233,6 +4233,23 @@ body.server-row-drag-active * {
     color: var(--accent-red);
 }
 
+.stat-filter-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.stat-filter-btn:hover {
+    text-decoration: underline;
+}
+
+.stat-filter-btn.active {
+    text-decoration: underline;
+    font-weight: 600;
+}
+
 .stat-net-down-color {
     color: var(--accent-green);
 }
@@ -5344,7 +5361,7 @@ body.mikus-theme .mikus-stats-mascot-img {
         display: none;
     }
 
-    .global-stats .stat-item:not(.stat-action-item) .stat-main-value-sm > span:not(.stat-sep) {
+    .global-stats .stat-item:not(.stat-action-item) .stat-main-value-sm > :not(.stat-sep) {
         display: block;
     }
 
